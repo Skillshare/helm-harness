@@ -76,14 +76,14 @@ assert_interpolated() {
 	assert_output "${GITHUB_DEPLOYMENT_TASK}"
 
 	# XXX: ${env.name} does not reflect numbered environments
-	run env GITHUB_DEPLOYMENT_ENVIRONMENT=sandbox-5 lib/run.sh -f "${values}"
+	run env GITHUB_DEPLOYMENT_ENVIRONMENT=staging-5 lib/run.sh -f "${values}"
 	assert_success
 	assert [ "${#lines[@]}" -eq 2 ]
 	assert_interpolated "${lines[1]}"
 
 	run yq r "${lines[1]}" 'env'
 	assert_success
-	assert_output sandbox
+	assert_output staging
 
 	# XXX: ${workflow.name} translated '/' to '-'
 	run env HARNESS_WORKFLOW_NAME=deploy/rolling lib/run.sh -f "${values}"
